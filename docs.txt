@@ -1,0 +1,16 @@
+cd nested_tags_app/backend
+
+python3 -m venv nested_tags_app_venv
+source nested_tags_app_venv/bin/activate    
+
+pip install -r requirements.txt
+
+# IMPORTANT: if you want to override DB URL:
+# export DATABASE_URL="mysql+pymysql://cv_ml:pPAFNeIZhaccpCca@192.168.4.74:3306/cv3_ml"
+
+uvicorn app.main:app --reload --host 0.0.0.0 --port 8000
+
+
+cd nested_tags_app/frontend
+npm install
+npm run dev
